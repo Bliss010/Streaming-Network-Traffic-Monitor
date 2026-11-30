@@ -1,0 +1,32 @@
+Empty table: PASS
+New connection: PASS
+Repeated connection: PASS
+Different destination: PASS
+Unknown connection: PASS
+Collision: PASS
+
+Testing 1000 records
+Exact counts: PASS
+Bloom false negatives: PASS
+Bloom new count: PASS
+Exact new connections: 100
+Bloom new connections: 100
+False positives: 0
+
+Testing 10000 records
+Exact counts: PASS
+Bloom false negatives: PASS
+Bloom new count: PASS
+Exact new connections: 1000
+Bloom new connections: 502
+False positives: 498
+
+Testing 100000 records
+Exact counts: PASS
+Bloom false negatives: PASS
+Bloom new count: PASS
+Exact new connections: 10000
+Bloom new connections: 590
+False positives: 9410
+
+Failed tests: 0

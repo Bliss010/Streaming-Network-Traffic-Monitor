@@ -9,8 +9,9 @@ import random
 HEADER = "timestamp,src_ip,dst_ip,dst_port,protocol,bytes,label"
 
 
-def make(filename, n_records, n_devices=50, scanner_share=0.05, seed=42):
+def make(filename, n_records, scanner_share=0.05, seed=42):
     rng = random.Random(seed)
+    n_devices = max(50, n_records // 20)   # more devices in larger files
     devices = [f"10.0.{i // 250}.{i % 250 + 1}" for i in range(n_devices)]
     servers = [f"172.16.0.{i}" for i in range(1, 21)]
     scanner = "10.9.9.9"
@@ -23,7 +24,7 @@ def make(filename, n_records, n_devices=50, scanner_share=0.05, seed=42):
                 dst = f"192.168.{rng.randint(0, 255)}.{rng.randint(1, 254)}"
                 f.write(f"{t:.6f},{scanner},{dst},{rng.choice([22, 23, 80, 443])},6,60,1\n")
             else:
-                src = devices[min(int(rng.paretovariate(1.2)) - 1, n_devices - 1)]
+                src = devices[min(int(rng.paretovariate(0.8)) - 1, n_devices - 1)]
                 dst = rng.choice(servers[:5]) if rng.random() < 0.8 else rng.choice(servers)
                 f.write(f"{t:.6f},{src},{dst},{rng.choice([80, 443, 53])},6,{rng.randint(60, 1500)},0\n")
 

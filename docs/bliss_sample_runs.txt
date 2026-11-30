@@ -1,0 +1,43 @@
+Bliss Machado - Iteration 3 output
+===================================
+
+$ ./test_cms
+Records: 100000, distinct devices: 952
+Memory    ARE standard      ARE conservative
+1 KB      41.5215           26.5894
+4 KB      2.85204           1.7401
+16 KB     0.146291          0.0540966
+64 KB     1.78037e-05       0
+All hash and Count-Min Sketch tests passed.
+
+$ ./test_menu
+All menu and output tests passed (19 checks).
+
+$ ./cms_demo   (inputs: synthetic_large.csv, 64, 10.9.9.9, 10.0.0.1, 10.0.0.50)
+Enter data file: Enter memory (KB) (1 to 4096): memory (KB) set to 64.
+Processed 100000 records (0 bad lines skipped) in 14.5052 ms
+Sketch: 4 rows x 4096 columns = 65536 bytes
+Enter device IPs to look up (blank line to stop):
+  10.9.9.9 -> estimated count 4980
+  10.0.0.1 -> estimated count 40308
+  10.0.0.50 -> estimated count 54
+
+
+$ ./cms_demo   (inputs: synthetic_large.csv, 1, 10.0.0.50)
+Enter data file: Enter memory (KB) (1 to 4096): memory (KB) set to 1.
+Processed 100000 records (0 bad lines skipped) in 14.1755 ms
+Sketch: 4 rows x 64 columns = 1024 bytes
+Enter device IPs to look up (blank line to stop):
+  10.0.0.50 -> estimated count 56
+
+
+$ ./cms_demo   (inputs: synthetic_large.csv, abc, 10.9.9.9)
+Enter data file: Enter memory (KB) (1 to 4096): Invalid memory (KB). Keeping the old value (64).
+Processed 100000 records (0 bad lines skipped) in 14.2412 ms
+Sketch: 4 rows x 4096 columns = 65536 bytes
+Enter device IPs to look up (blank line to stop):
+  10.9.9.9 -> estimated count 4980
+
+
+$ ./cms_demo   (input: nofile.csv)
+Enter data file: File not found: nofile.csv

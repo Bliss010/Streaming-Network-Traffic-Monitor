@@ -1,0 +1,94 @@
+Bliss Machado - Iteration 4 output (all runs from the code in this branch)
+========================================================================
+
+$ ./test_cms
+Records: 100000, distinct devices: 952
+Memory    ARE standard      ARE conservative
+1 KB      41.5215           26.5894
+4 KB      2.85204           1.7401
+16 KB     0.146291          0.0540966
+64 KB     1.78037e-05       0
+All hash and Count-Min Sketch tests passed.
+
+$ ./test_topk
+All approximate top-k tests passed (15 checks).
+
+$ ./test_menu
+All menu and output tests passed (19 checks).
+
+$ ./topk_demo   (inputs: synthetic_large.csv, 64, 5)
+Enter data file: Enter memory (KB) (1 to 4096): memory (KB) set to 64.
+Enter k (1 to 1000): k set to 5.
+Processed 100000 records (0 bad lines skipped) in 15.8266 ms
+Memory: sketch 65536 bytes + candidate list 275 bytes
+Rank  Device (src IP)   Count
+1     10.0.0.1          40308
+2     10.0.0.2          15158
+3     10.0.0.3          8221
+4     10.0.0.4          5102
+5     10.9.9.9          4980
+Saved results/topk_demo.csv
+
+$ ./topk_demo   (inputs: synthetic_large.csv, 1, 5)
+Enter data file: Enter memory (KB) (1 to 4096): memory (KB) set to 1.
+Enter k (1 to 1000): k set to 5.
+Processed 100000 records (0 bad lines skipped) in 15.8296 ms
+Memory: sketch 1024 bytes + candidate list 275 bytes
+Rank  Device (src IP)   Count
+1     10.0.0.1          40323
+2     10.0.0.2          15179
+3     10.0.0.3          8300
+4     10.0.0.4          5184
+5     10.9.9.9          4995
+Saved results/topk_demo.csv
+
+$ ./topk_demo   (inputs: synthetic_large.csv, abc, 0)
+Enter data file: Enter memory (KB) (1 to 4096): Invalid memory (KB). Keeping the old value (64).
+Enter k (1 to 1000): Invalid k. Keeping the old value (10).
+Processed 100000 records (0 bad lines skipped) in 17.0461 ms
+Memory: sketch 65536 bytes + candidate list 550 bytes
+Rank  Device (src IP)   Count
+1     10.0.0.1          40308
+
+$ ./topk_demo   (input: nofile.csv)
+Enter data file: File not found: nofile.csv
+
+$ ./benchmark
+
+tests/test_data/synthetic_small.csv: 1000 records, 43 distinct devices, 5 runs, each run >= 1000000 records
+approach              mem KB  ns/record   sd      memory bytes  ARE       max over    top-10 rec  undercounts
+A exact               -       10.3        0.5     3181          0.0000    0           1.0000      0
+B CMS standard        1       64.8        0.5     1574          0.0130    2           1.00        0
+B CMS standard        4       65.6        0.9     4646          0.0000    0           1.00        0
+B CMS standard        16      64.5        0.2     16934         0.0000    0           1.00        0
+B CMS standard        64      70.0        0.5     66086         0.0000    0           1.00        0
+B CMS conservative    1       89.6        0.5     1574          0.0116    1           1.00        0
+B CMS conservative    4       90.5        0.5     4646          0.0000    0           1.00        0
+B CMS conservative    16      88.8        1.0     16934         0.0000    0           1.00        0
+B CMS conservative    64      93.3        0.9     66086         0.0000    0           1.00        0
+
+tests/test_data/synthetic_medium.csv: 10000 records, 213 distinct devices, 5 runs, each run >= 1000000 records
+approach              mem KB  ns/record   sd      memory bytes  ARE       max over    top-10 rec  undercounts
+A exact               -       17.5        0.5     15475         0.0000    0           1.0000      0
+B CMS standard        1       63.4        0.1     1574          2.8301    45          1.00        0
+B CMS standard        4       63.5        0.1     4646          0.0674    3           1.00        0
+B CMS standard        16      63.6        0.2     16934         0.0000    0           1.00        0
+B CMS standard        64      64.5        1.9     66086         0.0000    0           1.00        0
+B CMS conservative    1       91.0        0.9     1574          1.7650    26          1.00        0
+B CMS conservative    4       89.8        2.8     4646          0.0301    2           1.00        0
+B CMS conservative    16      87.5        0.1     16934         0.0000    0           1.00        0
+B CMS conservative    64      87.5        0.1     66086         0.0000    0           1.00        0
+
+tests/test_data/synthetic_large.csv: 100000 records, 952 distinct devices, 5 runs, each run >= 1000000 records
+approach              mem KB  ns/record   sd      memory bytes  ARE       max over    top-10 rec  undercounts
+A exact               -       17.5        0.5     68848         0.0000    0           1.0000      0
+B CMS standard        1       63.2        0.1     1574          41.5215   1241        1.00        0
+B CMS standard        4       63.5        0.3     4646          2.8520    69          1.00        0
+B CMS standard        16      63.6        0.6     16934         0.1463    7           1.00        0
+B CMS standard        64      63.4        0.2     66086         0.0000    1           1.00        0
+B CMS conservative    1       90.1        0.2     1574          26.5894   1076        1.00        0
+B CMS conservative    4       88.5        0.1     4646          1.7401    63          1.00        0
+B CMS conservative    16      87.8        0.2     16934         0.0541    6           1.00        0
+B CMS conservative    64      87.4        0.2     66086         0.0000    0           1.00        0
+
+Saved results/benchmark_results.csv
